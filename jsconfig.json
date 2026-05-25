@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*":            ["./src/*"],
+      "@components/*":  ["./src/components/*"],
+      "@pages/*":       ["./src/pages/*"],
+      "@lib/*":         ["./src/lib/*"],
+      "@hooks/*":       ["./src/hooks/*"],
+      "@assets/*":      ["./src/assets/*"]
+    },
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "target": "es2020",
+    "checkJs": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "types": []
+  },
+  "include": [
+    "src/components/**/*.js",
+    "src/components/**/*.jsx",
+    "src/pages/**/*.jsx",
+    "src/pages/**/*.js",
+    "src/hooks/**/*.js",
+    "src/hooks/**/*.jsx",
+    "src/Layout.jsx",
+    "src/App.jsx",
+    "src/main.jsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/vite-plugins",
+    "src/components/ui",
+    "src/api",
+    "src/lib"
+  ]
+}

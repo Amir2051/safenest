@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- ── Favicon & PWA ─────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#06b6d4" />
+
+    <!-- ── Viewport & Compatibility ──────────────────────── -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- ── Primary SEO ───────────────────────────────────── -->
+    <title>Ronzoro | Cyber Threat Intelligence & Fraud Advocacy</title>
+    <meta name="description" content="Private cyber threat intelligence and victim advocacy platform. Report fraud, trace crypto, investigate actors, and submit intelligence to IC3, FBI Cyber, and Secret Service ECSAP." />
+    <meta name="keywords" content="cyber threat intelligence, fraud reporting, crypto scam recovery, deed fraud protection, OSINT, blockchain tracing, IC3, FBI cyber, victim advocacy" />
+    <meta name="author" content="Ronzoro" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- ── Open Graph ─────────────────────────────────────── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ronzoro.com/" />
+    <meta property="og:title" content="Ronzoro | Cyber Threat Intelligence & Fraud Advocacy" />
+    <meta property="og:description" content="Private cyber threat intelligence and victim advocacy. Report fraud, trace crypto wallets, and escalate to law enforcement agencies." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Ronzoro" />
+
+    <!-- ── Twitter Card ───────────────────────────────────── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ronzoro" />
+    <meta name="twitter:title" content="Ronzoro | Cyber Threat Intelligence" />
+    <meta name="twitter:description" content="Private cyber threat intelligence and victim advocacy platform." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- ── Security Headers (CSP hint via meta) ──────────── -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- ── Fonts (Geist Mono + Outfit) ───────────────────── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ── Critical inline styles (prevent flash) ────────── -->
+    <style>
+      html { background: #000000; }
+      #root-loader {
+        position: fixed; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        background: #000000;
+        z-index: 9999;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      #root-loader.hidden { opacity: 0; visibility: hidden; }
+      .loader-ring {
+        width: 48px; height: 48px;
+        border: 2px solid rgba(6,182,212,0.15);
+        border-top-color: #06b6d4;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      .loader-logo {
+        position: absolute;
+        font-family: 'Geist Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        color: rgba(6,182,212,0.7);
+        top: calc(50% + 36px);
+        text-transform: uppercase;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+
+  <body>
+    <!-- Initial loading screen (hidden once React mounts) -->
+    <div id="root-loader" aria-hidden="true">
+      <div class="loader-ring"></div>
+      <span class="loader-logo">Ronzoro</span>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Hide loader once JS is parsed -->
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        // loader hidden via React useEffect in main.jsx
+      });
+    </script>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
